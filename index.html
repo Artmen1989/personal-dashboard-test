@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>Личный кабинет</h1>
+    <p class="subtitle">Привычки, календарь, новости и развлечения</p>
+  </header>
+
+  <main class="grid">
+
+    <!-- ПРОФИЛЬ -->
+    <section class="tile" id="profileTile">
+      <h2>👤 Профиль</h2>
+      <label>Дата рождения
+        <input type="date" id="birthDate">
+      </label>
+      <label>Интересы (через запятую)
+        <input type="text" id="interests" placeholder="технологии, спорт, наука">
+      </label>
+      <button id="saveProfile">Сохранить</button>
+      <p id="profileResult" class="result"></p>
+    </section>
+
+    <!-- КАЛЕНДАРЬ + ПРИВЫЧКИ -->
+    <section class="tile" id="habitsTile">
+      <h2>📅 Привычки</h2>
+      <label>Выбранный день
+        <input type="date" id="selectedDate">
+      </label>
+      <div class="habit-add">
+        <input type="text" id="habitName" placeholder="Название привычки">
+        <button id="addHabit">Добавить</button>
+      </div>
+      <ul id="habitList" class="habit-list"></ul>
+    </section>
+
+    <!-- НОВОСТИ -->
+    <section class="tile tile-wide" id="newsTile">
+      <h2>📰 Новости</h2>
+      <p class="note">Подборка учитывает твои интересы и оценки. Причина выбора указана у каждой новости.</p>
+      <div id="news" class="news-list"></div>
+      <button id="resetFeedback" class="secondary">Сбросить адаптацию</button>
+    </section>
+
+    <!-- РАЗВЛЕЧЕНИЯ -->
+    <section class="tile" id="funTile">
+      <h2>🎲 Развлечения</h2>
+      <p class="note">Развлекательный контент. Не воспринимать всерьёз.</p>
+
+      <div class="fun-block">
+        <h3>Гороскоп на выбранный день</h3>
+        <button id="getHoroscope">Получить гороскоп</button>
+        <p id="horoscopeResult" class="result"></p>
+      </div>
+
+      <div class="fun-block">
+        <h3>Установка дня</h3>
+        <button id="getAffirmation">Получить установку</button>
+        <p id="affirmationResult" class="result"></p>
+      </div>
+
+      <div class="fun-block">
+        <h3>Карта Таро</h3>
+        <button id="drawTarot">Вытянуть карту</button>
+        <p id="tarotResult" class="result"></p>
+        <p class="note small">Одна карта в день. Повторно в тот же день показывается та же карта.</p>
+      </div>
+
+      <div class="fun-block">
+        <h3>Кубик</h3>
+        <button id="rollDice">Бросить кубик</button>
+        <p id="diceResult" class="result"></p>
+        <p class="note small">Можно бросать сколько угодно раз.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Данные хранятся локально в браузере (localStorage).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
